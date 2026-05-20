@@ -1,46 +1,58 @@
 # Vibe Coding Showcase
 
-A gallery of teacher-built apps from Dexter. Teachers vibe-code something in Claude, hit **Publish**, then submit the link here. The site reads submissions from GitHub Issues — no backend, no database.
+A gallery of teacher-built apps from Dexter. Teachers vibe-code something in Claude, hit **Publish**, then submit the link via a Google Form. The site reads submissions from a published Google Sheet — no backend, no database, and **no GitHub account required for teachers**.
 
-## One-time setup
+## How it works
 
-1. **Create the GitHub repo** named `vibe-coding-showcase` under your account.
-2. **Push these files** to it:
-   ```bash
-   cd vibe-coding-showcase
-   git init
-   git add .
-   git commit -m "Initial site"
-   git branch -M main
-   git remote add origin https://github.com/Baeser/vibe-coding-showcase.git
-   git push -u origin main
-   ```
-3. **Edit `app.js`** — replace `YOUR_GITHUB_USERNAME` (top of file) with your GitHub username.
-4. **Enable GitHub Pages**: repo → Settings → Pages → Source: `Deploy from a branch` → Branch: `main` / `/ (root)` → Save.
-5. After a minute, your site is live at `https://Baeser.github.io/vibe-coding-showcase/`.
+```
+Teacher → Google Form → Responses Sheet → published CSV → app.js fetches → gallery renders
+                                              ↑
+                                      Mr. Baese ticks "Approved"
+```
+
+## One-time setup (Google side)
+
+1. **Create a Google Form** with these fields, in this order:
+   - `Build link` — short answer, required
+   - `Grade level` — dropdown, required. Options: `K–2`, `3–5`, `6–8`, `9–12`, `Higher Ed`, `Other`
+   - `Content area` — dropdown, required. Options: `Math`, `Science`, `ELA`, `Social Studies`, `World Languages`, `Art`, `Music`, `PE / Health`, `CTE`, `SPED`, `Counseling`, `Other`
+   - `Description` — paragraph, required
+   - `Your name (optional)` — short answer, optional
+
+2. **Link to a Google Sheet** for responses (Form → Responses tab → green Sheets icon).
+
+3. **In the Sheet, add a column called `Approved`** to the right of the form-generated columns. Type `TRUE` in a row to publish it; leave blank to hide.
+
+4. **Publish the Sheet to the web as CSV**:
+   - File → Share → Publish to web
+   - Choose **Entire document** and **Comma-separated values (.csv)**
+   - Click Publish, copy the URL.
+
+5. **Paste the two URLs into `app.js`** at the top:
+   - `CONFIG.formUrl` → the public form link (`/viewform`, not `/edit`)
+   - `CONFIG.csvUrl` → the published CSV link
+
+Commit and push. The site picks up new approved rows within a minute or two (Google's CDN refreshes the published CSV roughly every 5 min; `app.js` cache-busts on every load).
 
 ## How teachers submit a build
 
-1. They click **Submit a build** on the site.
-2. They sign in to GitHub (free), fill out the form (link, grade, subject, description), and submit.
-3. The new issue gets the `build-submission` label automatically. The site picks it up on next page load.
+1. Click **Submit a build** on the site → opens the Google Form in a new tab.
+2. They paste their Claude `claude.site` link, pick grade + subject, write a sentence, submit.
+3. No account, no sign-in. Works on a Chromebook in 30 seconds.
 
 ## Moderation
 
-- To **hide** a submission, close the issue (only open issues are shown).
-- To **edit** one, edit the issue body on GitHub — the structured fields are just markdown sections under `###` headings.
-- To **highlight** great ones, add a thumbs-up reaction to the issue — the count shows up on the card.
+The site only renders rows where `Approved` is `TRUE` (also accepts `yes`, `y`, `1`, `x`, `✓`).
+
+- **Publish** a submission: tick `Approved` in the row.
+- **Hide** one: clear the cell.
+- **Fix typos**: edit the row directly in the Sheet — no need to re-submit.
 
 ## Where things live
 
-- `index.html` — page structure.
-- `styles.css` — maroon / gold / white theme. All colors are CSS variables at the top.
-- `app.js` — fetches issues from the GitHub API and renders cards. Edit `CONFIG` at the top.
-- `.github/ISSUE_TEMPLATE/build-submission.yml` — the submission form fields.
-
-## Roadmap (post-PD)
-
-The long-term vision is Reddit-meets-Teachers-Pay-Teachers, free. The GitHub-Issues-as-data approach gets you halfway there: reactions = upvotes, issue comments = discussion, labels = categories. When you outgrow it, the same `index.html` can point at a real backend without changing the UI.
+- `index.html` — page structure. Submit buttons read their URL from `app.js`.
+- `styles.css` — maroon / gold / white theme. Variables at the top.
+- `app.js` — fetches the published CSV, parses it, filters by `Approved`, renders cards. Edit `CONFIG` at the top.
 
 ## Colors
 
