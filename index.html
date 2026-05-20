@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vibe Coding Showcase — Dexter Dreadnaughts</title>
+  <meta name="description" content="A gallery of teacher-built apps from Dexter. Browse, remix, and share what you vibe-coded." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img class="brand-logo" src="assets/Dexter_Logo.png" alt="Dexter Dreadnaughts" />
+        <span class="brand-text">
+          <span class="brand-title">Vibe Coding Showcase</span>
+          <span class="brand-sub">Dexter Dreadnaughts</span>
+        </span>
+      </a>
+      <nav class="header-nav">
+        <a href="#gallery">Gallery</a>
+        <a href="#how">How it works</a>
+        <a id="submit-btn" class="btn btn-gold" href="#" target="_blank" rel="noopener">Submit a build</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>What did <span class="accent">you</span> build today?</h1>
+      <p class="lede">
+        A place for Dexter teachers to share the apps and tools they vibe-coded with Claude.
+        Browse what your colleagues made, steal the ideas, remix the prompts, ship it to your students.
+      </p>
+      <div class="hero-actions">
+        <a id="submit-btn-hero" class="btn btn-gold btn-lg" href="#" target="_blank" rel="noopener">Submit your build</a>
+        <a class="btn btn-ghost btn-lg" href="#gallery">See the gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h2>The gallery</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search builds…" aria-label="Search builds" />
+          <select id="filter-grade" aria-label="Filter by grade level">
+            <option value="">All grade levels</option>
+            <option>K–2</option>
+            <option>3–5</option>
+            <option>6–8</option>
+            <option>9–12</option>
+            <option>Higher Ed</option>
+            <option>Other</option>
+          </select>
+          <select id="filter-subject" aria-label="Filter by content area">
+            <option value="">All content areas</option>
+            <option>Math</option>
+            <option>Science</option>
+            <option>ELA</option>
+            <option>Social Studies</option>
+            <option>World Languages</option>
+            <option>Art</option>
+            <option>Music</option>
+            <option>PE / Health</option>
+            <option>CTE</option>
+            <option>SPED</option>
+            <option>Counseling</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite">Loading builds…</div>
+      <div id="cards" class="cards" hidden></div>
+      <div id="empty" class="empty" hidden>
+        <p>No builds match those filters yet. Be the first — <a id="empty-submit" href="#" target="_blank" rel="noopener">submit yours</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Build something in Claude</h3>
+          <p>Use the free version of Claude to vibe-code a tool, game, worksheet generator — whatever helps your classroom.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>Hit Publish</h3>
+          <p>Click <em>Publish</em> in Claude to get a public link anyone can open.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Submit it here</h3>
+          <p>Click <strong>Submit a build</strong>, paste your link, and tell us the grade level and content area. Done.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Made with maroon &amp; gold for Dexter PD. <a id="repo-link" href="#" target="_blank" rel="noopener">View on GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <header class="card-head">
+        <h3 class="card-title"></h3>
+        <div class="card-tags"></div>
+      </header>
+      <p class="card-desc"></p>
+      <footer class="card-foot">
+        <a class="btn btn-maroon card-open" target="_blank" rel="noopener">Open build →</a>
+        <div class="card-meta">
+          <span class="card-author"></span>
+          <span class="card-reactions" title="Reactions on GitHub">👍 <span class="count">0</span></span>
+        </div>
+      </footer>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
